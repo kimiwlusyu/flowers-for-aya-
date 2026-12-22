@@ -77,18 +77,28 @@
 
   <script>
     const popup = document.getElementById('popup');
-    const pemutar = document.getElementById('pemutar');
+const pemutar = document.getElementById('pemutar');
+const pesan = document.getElementById('pesan');
 
-    document.querySelectorAll('.kartu').forEach(kartu => {
-      kartu.addEventListener('click', () => {
-        pemutar.src = kartu.dataset.video;
-        popup.showModal();
-        pemutar.play().catch(() => {});
-      });
-    });
+function tulisPesan(teks) {
+  if (pesan) pesan.textContent = teks;
+}
 
-    document.getElementById('tutup').addEventListener('click', () => popup.close());
-    popup.addEventListener('close', () => pemutar.pause());
-  </script>
+document.querySelectorAll('.kartu').forEach(kartu => {
+  kartu.addEventListener('click', () => {
+    tulisPesan('');
+    pemutar.src = kartu.dataset.video;
+    pemutar.load();
+    popup.showModal();
+    pemutar.play().catch(() => {});
+  });
+});
+
+pemutar.addEventListener('error', () => {
+  tulisPesan('Video gagal dimuat (kode ' + (pemutar.error ? pemutar.error.code : '?') + ')');
+});
+
+document.getElementById('tutup').addEventListener('click', () => popup.close());
+popup.addEventListener('close', () => pemutar.pause());  </script>
 </body>
 </html>

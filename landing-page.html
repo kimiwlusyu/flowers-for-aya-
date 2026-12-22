@@ -71,9 +71,10 @@
   </div>
 
   <dialog id="popup">
-    <button type="button" id="tutup">Tutup</button>
-    <video id="pemutar" loop playsinline></video>
-  </dialog>
+  <button type="button" id="tutup">Tutup</button>
+  <video id="pemutar" muted loop playsinline preload="metadata"></video>
+  <p id="pesan" style="color:#ffb4c8;font:14px sans-serif;text-align:center;margin:8px 0 0"></p>
+</dialog>
 
   <script>
     const popup = document.getElementById('popup');

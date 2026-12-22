@@ -77,28 +77,28 @@
 
   <script>
     const popup = document.getElementById('popup');
-const pemutar = document.getElementById('pemutar');
-const pesan = document.getElementById('pesan');
+    const pemutar = document.getElementById('pemutar');
+    const pesan = document.getElementById('pesan');
 
-function tulisPesan(teks) {
-  if (pesan) pesan.textContent = teks;
-}
+    function tulisPesan(teks) {
+    if (pesan) pesan.textContent = teks;
+    }
 
-document.querySelectorAll('.kartu').forEach(kartu => {
-  kartu.addEventListener('click', () => {
-    tulisPesan('');
-    pemutar.src = kartu.dataset.video;
-    pemutar.load();
-    popup.showModal();
-    pemutar.play().catch(() => {});
-  });
-});
+    document.querySelectorAll('.kartu').forEach(kartu => {
+    kartu.addEventListener('click', () => {
+        tulisPesan('');
+        pemutar.src = kartu.dataset.video;
+        pemutar.load();
+        popup.showModal();
+        pemutar.play().catch(() => {});
+    });
+    });
 
-pemutar.addEventListener('error', () => {
-  tulisPesan('Video gagal dimuat (kode ' + (pemutar.error ? pemutar.error.code : '?') + ')');
-});
+    pemutar.addEventListener('error', () => {
+    tulisPesan('Video gagal dimuat (kode ' + (pemutar.error ? pemutar.error.code : '?') + ')');
+    });
 
-document.getElementById('tutup').addEventListener('click', () => popup.close());
-popup.addEventListener('close', () => pemutar.pause());  </script>
+    document.getElementById('tutup').addEventListener('click', () => popup.close());
+    popup.addEventListener('close', () => pemutar.pause());  </script>
 </body>
 </html>

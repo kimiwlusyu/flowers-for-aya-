@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Load</title>
+  <style>
+    body { margin: 0; background: #faf7f7; }
+    #loading {
+      position: fixed; inset: 0; background: #faf7f7;
+      display: flex; align-items: center; justify-content: center;
+      transition: opacity .6s;
+    }
+    #loading .kucing { width: min(400px, 90vw); height: auto; }
+    #loading.hilang { opacity: 0; pointer-events: none; }
+  </style>
+</head>
+<body>
+  <div id="loading">
+    <video class="kucing" src="video/kucing.mp4" autoplay loop muted playsinline></video>
+  </div>
+
+  <!-- Dimuat di belakang layar supaya sudah ter-cache saat pindah ke halaman bunga -->
+  <video id="bunga" src="video/lily_boque.mp4" muted playsinline preload="auto" hidden></video>
+
+  <script>
+    const v = document.getElementById('bunga');
+    const loading = document.getElementById('loading');
+    let pindah = false;
+
+    function keLanding() {
+      if (pindah) return;
+      pindah = true;
+      loading.classList.add('hilang');
+      setTimeout(() => { window.location.href = 'landing-page.html'; }, 600);
+    }
+
+    const videoSiap = new Promise(resolve => {
+      if (v.readyState >= 3) resolve();
+      else v.addEventListener('canplay', resolve, { once: true });
+    });
+    const jedaMinimal = new Promise(resolve => setTimeout(resolve, 2000));
+
+    // Pindah setelah video siap dan loading tampil minimal 2 detik
+    Promise.all([videoSiap, jedaMinimal]).then(keLanding);
+
+    // Cadangan: kalau koneksi lambat, tetap pindah setelah 8 detik
+    setTimeout(keLanding, 8000);
+  </script>
+</body>
+</html> 
